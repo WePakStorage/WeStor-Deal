@@ -1,0 +1,57 @@
+import {
+  AlarmClock,
+  Book,
+  Brain,
+  Calendar,
+  Check,
+  Crown,
+  Droplet,
+  Dumbbell,
+  Flame,
+  Footprints,
+  Heart,
+  Leaf,
+  Moon,
+  Music,
+  Pen,
+  PersonStanding,
+  Phone,
+  RotateCcw,
+  Smartphone,
+  Sparkles,
+  Sun,
+  Sunrise,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
+
+const MAP: Record<string, LucideIcon> = {
+  droplet: Droplet,
+  book: Book,
+  dumbbell: Dumbbell,
+  sparkles: Sparkles,
+  pen: Pen,
+  stretch: PersonStanding,
+  sun: Sun,
+  phone: Phone,
+  "smartphone-off": Smartphone,
+  brain: Brain,
+  alarm: AlarmClock,
+  moon: Moon,
+  heart: Heart,
+  leaf: Leaf,
+  music: Music,
+  check: Check,
+  footprints: Footprints,
+  sunrise: Sunrise,
+  flame: Flame,
+  crown: Crown,
+  trophy: Trophy,
+  rotate: RotateCcw,
+  calendar: Calendar,
+};
+
+export function NamedIcon({ name, className, size = 18 }: { name: string; className?: string; size?: number }) {
+  const I = MAP[name] ?? Check;
+  return <I className={className} size={size} aria-hidden />;
+}
